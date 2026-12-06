@@ -1,0 +1,4 @@
+[tools]
+"aqua:gleam-lang/gleam" = "latest"
+erlang = "latest"
+"github:erlang/rebar3" = "latest"
