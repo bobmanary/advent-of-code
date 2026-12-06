@@ -2,12 +2,17 @@ import gleam/dict
 import gleam/int
 import gleam/list
 import gleam/string
+import day
 
-pub fn files() {
-  ["inputs/01_test.txt", "inputs/01.txt"]
+pub fn export() {
+  day.Day(
+    1,
+    ["inputs/01_test.txt", "inputs/01.txt"],
+    day01(_)
+  )
 }
 
-pub fn day01(file_contents) -> #(Int, Int)  {
+fn day01(file_contents) -> #(Int, Int)  {
   let input = parse(file_contents)
   #(part1(input), part2(input))
 }
