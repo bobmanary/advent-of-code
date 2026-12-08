@@ -12,7 +12,7 @@ pub fn export() {
   )
 }
 
-fn day01(file_contents) -> #(Int, Int)  {
+pub fn day01(file_contents) -> #(Int, Int)  {
   let input = parse(file_contents)
   #(part1(input), part2(input))
 }

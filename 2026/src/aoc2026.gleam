@@ -4,25 +4,28 @@ import gleam/list
 import gleam/io
 import simplifile
 import argv
-import day01
 import day
+import day01
+import day02
 
 pub fn main() {
   case argv.load().arguments {
     [number] -> {
       use day_module <- result.try(get_module(number))
-
       run_day(day_module)
       Ok(Nil)
     }
-    _ -> {run_all()
-      Ok(Nil)}
+    _ -> {
+      echo "all"
+      run_all()
+      Ok(Nil)
+    }
   }
 }
 
 fn modules() {
   [
-    day01.export()
+    day01.export(), day02.export()
   ]
 }
 
@@ -46,10 +49,9 @@ fn run_day(selected_day: day.Day) -> Nil {
   |> list.each(fn(filename) {
     case simplifile.read(filename) {
       Ok(input) -> {
-    let #(part1, part2) = day01.day01(input)
-    io.println(filename <> " part 1: " <> int.to_string(part1))
-    io.println(filename <> " part 2: " <> int.to_string(part2))
-
+        let #(part1, part2) = selected_day.run(input)
+        io.println(filename <> " part 1: " <> int.to_string(part1))
+        io.println(filename <> " part 2: " <> int.to_string(part2))
       }
       _ -> io.println("could not read " <> filename)
     }
