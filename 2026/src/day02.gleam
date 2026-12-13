@@ -12,17 +12,17 @@ pub fn export() {
   day.Day(
     2,
     ["inputs/02_test0.txt", "inputs/02_test1.txt", "inputs/02_test2.txt", "inputs/02_test3.txt", "inputs/02_test4.txt", "inputs/02_test5.txt", "inputs/02_test6.txt", "inputs/02_test7.txt", "inputs/02.txt"],
-    day02(_)
+    fn(a, b, c) {day02(a, b, c)}
   )
 }
 
-pub fn day02(file_contents) -> #(Int, Int) {
+pub fn day02(file_contents, part1, part2) -> #(Int, Int) {
   let program = parse(file_contents)
 
   let program2 = count_colours(program)
   #(
-    travel(program, 0, 1),
-    travel2(program2, 0, 1)
+    day.maybe(part1, fn () {travel(program, 0, 1)}, 0),
+    day.maybe(part2, fn () {travel2(program2, 0, 1)}, 0)
   )
 }
 

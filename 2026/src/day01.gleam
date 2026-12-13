@@ -8,13 +8,16 @@ pub fn export() {
   day.Day(
     1,
     ["inputs/01_test.txt", "inputs/01.txt"],
-    day01(_)
+    fn (a, b, c) {day01(a, b, c)}
   )
 }
 
-pub fn day01(file_contents) -> #(Int, Int)  {
+pub fn day01(file_contents, run_part1, run_part2) -> #(Int, Int)  {
   let input = parse(file_contents)
-  #(part1(input), part2(input))
+  #(
+    day.maybe(run_part1, fn() {part1(input)}, 0),
+    day.maybe(run_part2, fn() {part2(input)}, 0)
+  )
 }
 
 fn parse(contents) {
